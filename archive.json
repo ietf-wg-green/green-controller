@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-10-29T04:47:36.164521+00:00",
+  "timestamp": "2026-12-01T14:49:56.477374+00:00",
   "repo": "ietf-wg-green/green-controller",
   "labels": [
     {
@@ -62,9 +62,17 @@
       "labels": [],
       "body": "Based on this thread in the GREEN mailer:\nhttps://mailarchive.ietf.org/arch/browse/green/?qdr=m&q=capability-discovery\nwith title:\nRe: [Green] Re: Fwd: New Version Notification for draft-claise-green-capability-discovery-01.txt\n\nOn the controller perspective: the transition times in -01 (typical-exit-time, max-exit-time) change controller decisions beyond just PSP:\nA controller serving a sub-second restoration SLA cannot sleep a line card with max-exit-time of 2 seconds, even if the energy saving is attractive. I would suggest adding the following sentence to the Operational Considerations section for the capabilities draft, and addressing this from the controller perspective as well\n\n   \"A controller SHOULD compare max-exit-time against its\n   configured restoration threshold before initiating a sleep\n   transition, not only compare PSP against an energy saving\n   target; a Power State with attractive PSP but unacceptable\n   exit time SHOULD NOT be selected.\"\n",
       "createdAt": "2026-09-23T12:31:11Z",
-      "updatedAt": "2026-09-23T12:31:11Z",
+      "updatedAt": "2026-11-30T16:26:21Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "KimMundel",
+          "authorAssociation": "NONE",
+          "body": "Given the recent mailing-list discussion on component transition times and service recovery, I'd be interested in investigating this from the controller perspective.\n\nI could extend my existing Transition Guard simulator to explore restoration thresholds, network dependencies and sleep admission decisions.\n\nIs anyone currently working on this? If not, would such a contribution be useful?",
+          "createdAt": "2026-11-30T16:26:21Z",
+          "updatedAt": "2026-11-30T16:26:21Z"
+        }
+      ]
     },
     {
       "number": 2,
